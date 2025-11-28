@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+int main () {
+
+    FILE *file;
+    file = fopen("student_records.txt", "w");
+
+    if (file == NULL) {
+        printf("Error opening file for writing!\n");
+        return 1;
+    }
+
+    int another = 1;
+    char number[50];
+    char name[50];
+    char section[50];
+    while (another == 1) {
+
+        printf("\n \nEnter Student Number: ");
+        fgets(number, sizeof(number), stdin);
+        fprintf(file, "\nID Number: %s", number);
+
+        printf("\nEnter Complete Name: ");
+        fgets(name, sizeof(name), stdin);
+        fprintf(file, "\nComplete Name: %s", name);
+
+        printf("\nEnter Section: ");
+        fgets(section, sizeof(section), stdin);
+        fprintf(file, "\nSection: %s\n", section);
+
+        printf("\n \nRecord added and saved successfully.\n \n");
+
+        printf("\nAdd another student? [Enter 1 for Yes, 0 for No]: ");
+        scanf(" %d", &another);
+        getchar();
+
+    }
+    fclose(file);
+
+    file = fopen("student_records.txt", "r");
+    if (file == NULL) {
+        printf("Error opening file for reading!\n");
+    }
+    else {
+        printf("\n \nAll student records have been saved.\n \n");
+    }
+
+    char text[200];
+    while (fgets(text, sizeof(text), file)) {
+        printf("%s", text);
+    }
+
+    fclose(file);
+    return 0;
+}
